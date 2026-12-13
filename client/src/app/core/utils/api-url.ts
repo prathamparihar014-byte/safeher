@@ -1,6 +1,6 @@
 import { Capacitor } from '@capacitor/core';
 
-export const DEFAULT_MOBILE_API_URL = 'http://10.148.43.8:5000';
+export const DEFAULT_MOBILE_API_URL = 'https://safeher-6i54.onrender.com';
 
 export function isNativeApp(): boolean {
   return typeof window !== 'undefined' && Capacitor.isNativePlatform();
