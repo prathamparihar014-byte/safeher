@@ -32,7 +32,9 @@ export function initSocket(httpServer) {
     cors: {
       origin: env.isProd
         ? (origin, cb) => {
-            if (!origin || allowedOrigins.has(origin)) return cb(null, true);
+            if (!origin || allowedOrigins.has(origin) || /^https:\/\/[a-z0-9-]+\.netlify\.app$/i.test(origin)) {
+              return cb(null, true);
+            }
             return cb(null, false);
           }
         : true,

@@ -10,6 +10,18 @@ export function getApiBaseUrl(): string {
   if (isNativeApp()) {
     return (localStorage.getItem('safeher_api_url') || DEFAULT_MOBILE_API_URL).replace(/\/+$/, '');
   }
+  if (typeof window !== 'undefined') {
+    const host = window.location.hostname;
+    const isLocalDev =
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host.startsWith('192.168.') ||
+      host.startsWith('10.') ||
+      host.startsWith('172.');
+    if (!isLocalDev) {
+      return (localStorage.getItem('safeher_api_url') || DEFAULT_MOBILE_API_URL).replace(/\/+$/, '');
+    }
+  }
   return '';
 }
 
