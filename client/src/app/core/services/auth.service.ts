@@ -78,6 +78,8 @@ export class AuthService {
     const res: any = await firstValueFrom(
       this.http.post('/api/auth/login', { identifier, password })
     );
+    if (res.accessToken) localStorage.setItem('safeher_access_token', res.accessToken);
+    if (res.refreshToken) localStorage.setItem('safeher_refresh_token', res.refreshToken);
     if (res.user?.theme) this.applyTheme(res.user.theme);
     this.user.set(res.user);
     return res.user;
@@ -92,15 +94,20 @@ export class AuthService {
   }): Promise<UserProfile> {
     this.socketSvc.disconnect();
     const res: any = await firstValueFrom(this.http.post('/api/auth/register', payload));
+    if (res.accessToken) localStorage.setItem('safeher_access_token', res.accessToken);
+    if (res.refreshToken) localStorage.setItem('safeher_refresh_token', res.refreshToken);
     if (res.user?.theme) this.applyTheme(res.user.theme);
     this.user.set(res.user);
     return res.user;
   }
 
   async logout() {
+    const refreshToken = localStorage.getItem('safeher_refresh_token');
     try {
-      await firstValueFrom(this.http.post('/api/auth/logout', {}));
+      await firstValueFrom(this.http.post('/api/auth/logout', refreshToken ? { refreshToken } : {}));
     } finally {
+      localStorage.removeItem('safeher_access_token');
+      localStorage.removeItem('safeher_refresh_token');
       this.socketSvc.disconnect();
       this.user.set(null);
     }

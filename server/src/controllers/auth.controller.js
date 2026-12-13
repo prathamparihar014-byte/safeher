@@ -60,6 +60,8 @@ export async function register(req, res, next) {
 
     return res.status(201).json({
       success: true,
+      accessToken,
+      refreshToken,
       user: user.toSafeProfile({ includeMedical: true }),
     });
   } catch (err) {
@@ -113,6 +115,8 @@ export async function login(req, res, next) {
 
     return res.json({
       success: true,
+      accessToken,
+      refreshToken,
       user: user.toSafeProfile({ includeMedical: true }),
     });
   } catch (err) {
@@ -122,7 +126,7 @@ export async function login(req, res, next) {
 
 export async function refresh(req, res) {
   try {
-    const token = req.cookies?.refreshToken;
+    const token = req.cookies?.refreshToken || req.body?.refreshToken;
     if (!token) {
       return res.status(401).json({ success: false, message: 'Refresh token missing' });
     }
@@ -160,6 +164,8 @@ export async function refresh(req, res) {
 
     return res.json({
       success: true,
+      accessToken: newAccessToken,
+      refreshToken: newRefreshToken,
       user: user.toSafeProfile({ includeMedical: true }),
     });
   } catch {
@@ -170,7 +176,7 @@ export async function refresh(req, res) {
 
 export async function logout(req, res, next) {
   try {
-    const token = req.cookies?.refreshToken;
+    const token = req.cookies?.refreshToken || req.body?.refreshToken;
     if (token) {
       const tokenHash = hashToken(token);
       await User.updateOne(
@@ -204,7 +210,10 @@ export async function me(req, res) {
 
 export async function session(req, res) {
   try {
-    const token = req.cookies?.accessToken;
+    let token = req.cookies?.accessToken;
+    if (!token && req.headers.authorization?.startsWith('Bearer ')) {
+      token = req.headers.authorization.slice(7);
+    }
     if (!token) {
       return res.json({ success: true, authenticated: false, user: null });
     }

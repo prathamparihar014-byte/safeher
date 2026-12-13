@@ -16,9 +16,10 @@ export class SocketService {
     if (!this.socket) {
       this.lastAuthKey = authKey;
       const targetUrl = getApiBaseUrl() || window.location.origin;
+      const storedToken = localStorage.getItem('safeher_access_token');
       this.socket = io(targetUrl, {
         withCredentials: true,
-        auth,
+        auth: storedToken && !auth['token'] ? { token: storedToken, ...auth } : auth,
         transports: ['websocket', 'polling'],
       });
     }
