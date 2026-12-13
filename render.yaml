@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: safeher-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: MEDICAL_ENCRYPTION_KEY
+        generateValue: true
+      - key: CLIENT_URL
+        value: http://localhost

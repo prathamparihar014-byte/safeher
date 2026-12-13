@@ -1,0 +1,77 @@
+{
+  "info": {
+    "name": "SafeHer Women Safety API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "alertId", "value": "" },
+    { "key": "trackingToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+    },
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/register",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Aarohi\",\n  \"email\": \"aarohi@example.com\",\n  \"phone\": \"+919876543210\",\n  \"password\": \"Password123!\",\n  \"role\": \"user\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identifier\": \"aarohi@example.com\",\n  \"password\": \"Password123!\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Trusted - Generate Pairing Code",
+      "request": { "method": "POST", "url": "{{baseUrl}}/trusted/code" }
+    },
+    {
+      "name": "Alerts - Trigger SOS",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/alerts/sos",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"triggerType\": \"button\",\n  \"lat\": 23.0225,\n  \"lng\": 72.5714,\n  \"batteryLevel\": 85\n}"
+        }
+      }
+    },
+    {
+      "name": "Alerts - Mark Safe",
+      "request": { "method": "POST", "url": "{{baseUrl}}/alerts/{{alertId}}/safe" }
+    },
+    {
+      "name": "Alerts - Public Track",
+      "request": { "method": "GET", "url": "{{baseUrl}}/alerts/track/{{trackingToken}}" }
+    },
+    {
+      "name": "Safety - List Nearby Places",
+      "request": { "method": "GET", "url": "{{baseUrl}}/places" }
+    },
+    {
+      "name": "Safety - Safe Route",
+      "request": { "method": "GET", "url": "{{baseUrl}}/routes/safe?fromLat=23.02&fromLng=72.57&toLat=23.03&toLng=72.58" }
+    },
+    {
+      "name": "Admin - Analytics",
+      "request": { "method": "GET", "url": "{{baseUrl}}/admin/analytics" }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none">
+  <rect width="180" height="180" rx="44" fill="#FAF8FD" />
+  <path
+    d="M90 38L46 57v37c0 30 19 51 44 59 25-8 44-29 44-59V57L90 38Z"
+    stroke="#006768"
+    stroke-width="7"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M90 119s-24-14.5-24-31.2a13.6 13.6 0 0 1 24-8.7 13.6 13.6 0 0 1 24 8.7c0 16.7-24 31.2-24 31.2Z"
+    stroke="#E0245E"
+    stroke-width="7"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

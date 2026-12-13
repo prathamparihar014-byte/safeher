@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+.env
+.env.local
+.env.*.local
+*.log
+coverage/
+.DS_Store
+Thumbs.db
+*.apk
+client/android/.gradle/
+client/android/build/
+client/android/app/build/
+server/uploads/
