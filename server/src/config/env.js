@@ -10,7 +10,7 @@ export const env = {
   isTest,
   port: Number(process.env.PORT) || 5000,
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
-  mongodbUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/safeher',
+  mongodbUri: process.env.MONGODB_URI || process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/safeher',
   jwtAccessSecret:
     process.env.JWT_ACCESS_SECRET || (isTest ? 'test_access_secret_32_characters_long' : 'dev_access_secret_change_in_prod_32c'),
   jwtRefreshSecret:
@@ -18,7 +18,9 @@ export const env = {
   jwtAccessExpires: process.env.JWT_ACCESS_EXPIRES || '15m',
   jwtRefreshExpires: process.env.JWT_REFRESH_EXPIRES || '7d',
   encryptionKey:
-    process.env.ENCRYPTION_KEY || '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef',
+    process.env.ENCRYPTION_KEY ||
+    process.env.MEDICAL_ENCRYPTION_KEY ||
+    '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef',
 
   cloudinary: {
     cloudName: process.env.CLOUDINARY_CLOUD_NAME || '',
